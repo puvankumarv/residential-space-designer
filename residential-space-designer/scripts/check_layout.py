@@ -254,6 +254,59 @@ def check_fridge_mid_run(els, rep):
                      "put it at the end of the run, near the way in [YT-K1]")
 
 
+VIEW_BLOCKERS = {"partition", "divider", "door", "cabinet", "wardrobe", "closet", "shelf"}
+VIEW_BLOCK_H = 1.2   # a unit at least this tall hides what's behind it from a standing person
+
+
+def check_wc_door_view(room, els, rep):
+    """The toilet shouldn't be the first thing seen through an open bathroom door [YT-B1, YT-B2]."""
+    W, D = room["width"], room["depth"]
+    for o in room.get("openings", []):
+        if o.get("type") != "door" or o.get("wall") not in ("S", "N", "E", "W"):
+            continue
+        a0, a1 = o["offset"], o["offset"] + o["width"]
+        horiz = o["wall"] in ("S", "N")
+        start = {"S": 0.0, "N": D, "W": 0.0, "E": W}[o["wall"]]
+        sign = 1 if o["wall"] in ("S", "W") else -1
+        for t in (e for e in els if e["type"] == "toilet"):
+            x0, x1, y0, y1 = rect(t)
+            lo, hi = (x0, x1) if horiz else (y0, y1)
+            if min(hi, a1) - max(lo, a0) < 0.15:
+                continue  # not in the door's line of sight
+            near = (y0 if sign > 0 else y1) if horiz else (x0 if sign > 0 else x1)
+            dist = (near - start) * sign
+            blocked = False
+            for b in els:
+                if b is t or b["type"] not in VIEW_BLOCKERS or (b.get("z", 0) or 0) > 0.3 or b.get("h", 0) < VIEW_BLOCK_H:
+                    continue
+                bx0, bx1, by0, by1 = rect(b)
+                blo, bhi = (bx0, bx1) if horiz else (by0, by1)
+                bnear = (by0 if sign > 0 else by1) if horiz else (bx0 if sign > 0 else bx1)
+                if min(bhi, a1, hi) - max(blo, a0, lo) >= 0.15 and 0 <= (bnear - start) * sign < dist:
+                    blocked = True
+                    break
+            if not blocked:
+                rep.warn(f"{t['id']}: toilet in full view of door {o.get('id', '')} {o['wall']}; doors stay open, so "
+                         "put the vanity in the door view and the WC around a corner or behind the door [YT-B1]")
+
+
+APPLIANCE_FRONT = 0.9     # [std] stand and load a front-loader or dishwasher
+DISHWASHER_FRONT = 1.5    # [std] open the door and stand beside it while loading [YT-U1]
+
+
+def check_appliance_fronts(room, els, solid, rep):
+    """Washers, dryers and dishwashers outside kitchens need room in front to open and load."""
+    for e in els:
+        if e["type"] not in ("washer", "dryer", "dishwasher") or not e.get("front"):
+            continue
+        gap = free_ahead(e, solid, room)
+        if gap < APPLIANCE_FRONT - EPS:
+            rep.warn(f"{e['id']}: {gap:.2f} m free in front of the {e['type']} < {APPLIANCE_FRONT} m to open and load [std]")
+        elif e["type"] == "dishwasher" and gap < DISHWASHER_FRONT - EPS:
+            rep.warn(f"{e['id']}: {gap:.2f} m in front of the dishwasher; about {DISHWASHER_FRONT} m lets you stand "
+                     "beside the open door; in a narrow balcony turn it to face along the length [YT-U1] [std]")
+
+
 def check_room_type(layout, solid, rep):
     room = layout["room"]
     rtype = room.get("type", "bedroom")
@@ -298,7 +351,11 @@ def check_room_type(layout, solid, rep):
             rep.warn("kitchen without sink, cooktop and fridge; work triangle not checked")
         check_fridge_mid_run(els, rep)
 
+    if rtype in ("laundry", "utility", "balcony"):
+        check_appliance_fronts(room, els, solid, rep)
+
     if rtype == "bathroom":
+        check_wc_door_view(room, els, rep)
         for e in els:
             t = e["type"]
             if t in ("toilet", "vanity", "shower", "bathtub") and not e.get("front"):

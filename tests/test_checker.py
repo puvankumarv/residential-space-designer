@@ -154,6 +154,36 @@ class TestRoomTypeRules(unittest.TestCase):
         el(M, "sink")["z"] = 1.5
         self.assertFalse(has(run(M).warns, "fridge in the middle"))
 
+    def test_wc_in_door_view(self):
+        """A toilet straight through the open door gets a warning, unless something tall hides it [YT-B1]."""
+        L = load("examples/compact-bathroom.json")
+        self.assertFalse(has(run(L).warns, "full view of door"))      # door at x 0.1–0.8, toilet at x 1.0–1.7
+        M = copy.deepcopy(L)
+        M["room"]["openings"][0]["offset"] = 1.0                      # move the door in line with the toilet
+        self.assertTrue(has(run(M).warns, "full view of door"))
+        N = copy.deepcopy(M)                                          # a tall cabinet between door and toilet
+        N["elements"].append({"id": "screen", "type": "partition", "x": 1.0, "y": 0.25, "z": 0, "w": 0.7, "d": 0.05, "h": 1.8})
+        self.assertFalse(has(run(N).warns, "full view of door"))
+
+    def test_appliance_fronts_outside_kitchens(self):
+        L = {"version": load("examples/galley-kitchen.json")["version"], "occupants": [], "zones": [], "reveal_path": [],
+             "room": {"name": "Utility balcony", "type": "balcony", "width": 2.4, "depth": 1.2, "height": 2.7,
+                      "openings": [{"id": "door", "type": "door", "wall": "N", "offset": 0.1, "width": 0.75, "swing": "in"}]},
+             "elements": [{"id": "washer", "type": "washer", "x": 1.0, "y": 0.0, "z": 0, "w": 0.6, "d": 0.55, "h": 0.85, "front": "+y"},
+                          {"id": "dw", "type": "dishwasher", "x": 1.7, "y": 0.0, "z": 0, "w": 0.6, "d": 0.6, "h": 0.85, "front": "+y"}]}
+        res = run(L)
+        self.assertEqual(res.errors, [])
+        msgs = res.warns                                                       # facing the 1.2 m depth: 0.6 m free
+        self.assertTrue(any("washer" in m and "to open and load" in m for m in msgs), msgs)
+        self.assertTrue(any("dishwasher" in m and "to open and load" in m for m in msgs), msgs)
+        # turned to face along the balcony: plenty of room, no warning
+        for e in L["elements"]:
+            e["front"] = "-x"
+        L["elements"][0]["x"], L["elements"][1]["x"] = 1.75, 1.75
+        L["elements"][1]["y"] = 0.6
+        msgs = run(L).warns
+        self.assertFalse(any("to open and load" in m for m in msgs), msgs)
+
     def test_kitchen_triangle(self):
         L = load("examples/galley-kitchen.json")
         L["room"]["depth"] = 5.5

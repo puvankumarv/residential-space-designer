@@ -35,10 +35,11 @@ For a whole home it first makes a **home plan** (rooms, adjacency, circulation),
 | `residential-space-designer/references/` | Shared rules with source tags: safety, dimensions, storage, services, materials, sources |
 | `residential-space-designer/templates/` | Layout JSON schema, intake questions and brief, BOM |
 | `residential-space-designer/scripts/check_layout.py` | Layout checker, standard-library Python |
-| `residential-space-designer/scripts/floor_plan_svg.py` | Draws a layout as an SVG floor plan |
+| `residential-space-designer/scripts/floor_plan_svg.py`, `plan_drawing.py` | Draw a layout as an SVG floor plan: plain labelled boxes, or an architectural drawing with hatched walls, door swings, furniture symbols and dimensions |
 | `residential-space-designer/scripts/mcp_server.py` | MCP server: checker, metrics, edits, comparison, PNG and SVG plans, 3D model, references as tools, resources and prompts |
 | `residential-space-designer/scripts/layout_tools.py`, `plan_png.py` | Room metrics, layout edits, option comparison, and the PNG plan renderer |
-| `residential-space-designer/scripts/layout_to_gltf.py` | Turns a layout into a 3D model (glTF 2.0) |
+| `residential-space-designer/scripts/layout_to_gltf.py`, `furniture.py` | Turns a layout into a 3D model (glTF 2.0) with furniture shaped by type |
+| `residential-space-designer/scripts/design_patterns.py` | Searches the patterns, symptom → fix tables and bedroom archetypes in the references, with video links (`references/video_sources.json`) |
 | `residential-space-designer/scripts/blender_walkthrough.py` | Renders that model as a still or walkthrough video in Blender |
 | `.claude-plugin/plugin.json` `mcpServers` | Registers the MCP server when the plugin is installed |
 | `residential-space-designer/examples/` | Twins' loft bedroom, galley kitchen, compact bathroom, studio apartment |
@@ -46,20 +47,21 @@ For a whole home it first makes a **home plan** (rooms, adjacency, circulation),
 | `docs/` | Project website (GitHub Pages) |
 | `.claude-plugin/` | Claude Code plugin and marketplace manifests |
 | `tests/` | Unit tests run by CI |
-| `interior-design-research/` | Research notes: existing skills, MCPs and models; small-space case-study notes; whole-home tour notes (`home_tours.md`); draft rules |
+| `interior-design-research/` | Research notes: existing skills, MCPs and models; small-space case-study notes; whole-home tour notes (`home_tours.md`); room-specific video notes (`youtube_room_notes.md`); draft rules |
 
 ## What the checker verifies
 
 - **Every room:** collisions, room bounds, door swings, clearance in front of furniture, outlets near beds and desks, day/night states for convertible furniture.
 - **Sleeping areas:** raised-bed guardrails, access and headroom, upper-bed age, lower-bunk headroom, bedside access, an escape window for every sleeping area (including rooms split by partitions).
-- **Kitchens:** work-aisle and walkway widths, work-triangle legs and total.
-- **Bathrooms:** toilet side and front clearance, basin clearance, shower size and entry clearance.
+- **Kitchens:** work-aisle and walkway widths, work-triangle legs and total, and a fridge splitting a worktop run.
+- **Bathrooms:** toilet side and front clearance, basin clearance, shower size and entry clearance, and a toilet in full view of the door.
+- **Utility, laundry and balconies:** room in front of washers, dryers and dishwashers to open and load.
 - **Living rooms:** distance from the sofa to the coffee table.
 - **Stairs:** riser, tread, width and headroom.
 - **Windows:** fall protection on high floors, and climbable furniture under windows.
 - **Structure:** niches in load-bearing walls.
 
-Each rule cites its source: CPSC, EN 747, IRC, NKBA, Neufert/Panero or IES (see `references/sources.md`).
+Each rule cites its source: CPSC, EN 747, IRC, NKBA, Neufert/Panero, IES, or the room-video research `[YT]` (see `references/sources.md`). Values no code confirms are tagged `[std]`.
 
 ## Install
 

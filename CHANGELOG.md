@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Checker:** warns when a bathroom's toilet is in full view of the open door and nothing tall hides it `[YT-B1]`, and checks free space in front of washers, dryers and dishwashers in utility, laundry and balcony rooms (0.9 m, 1.5 m for a dishwasher; `[std]`, `[YT-U1]`).
+- **README:** lists `plan_drawing.py`, `furniture.py`, `design_patterns.py` and the room-video notes.
 - **`find_design_patterns` covers bedrooms and diagnostics:** it now also reads the "Symptom → Usual fix" tables (bedroom, kitchen, bathroom, living) and the bedroom archetype layouts, and links the 100 renovation Shorts (`[DI n]`, "Seen in" lists) to YouTube. 104 entries in all, each tagged `pattern`, `fix` or `archetype`.
 - **Checker:** warns when a fridge sits in the middle of a worktop run, splitting it in two `[YT-K1]`.
 - **`design_room` prompt:** points Claude to `find_design_patterns` for specific problems.

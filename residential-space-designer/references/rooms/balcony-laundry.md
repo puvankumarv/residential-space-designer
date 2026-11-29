@@ -22,7 +22,7 @@ Put the washer and dryer where water supply and drainage already exist. Usually 
 ## Patterns from room videos
 | Pattern | How | Source |
 |---|---|---|
-| **Dishwasher faces along a narrow balcony** | It needs about 1.5 m in front to open, load and stand; in a 1.2 m-wide balcony, place it beside the washer facing along the length | [YT-U1] `[std]` |
+| **Dishwasher faces along a narrow balcony** | It needs about 1.5 m in front to open, load and stand; in a 1.2 m-wide balcony, place it beside the washer facing along the length. ✔ In utility, laundry and balcony rooms the checker warns below 0.9 m in front of a washer, dryer or dishwasher, and below 1.5 m for a dishwasher | [YT-U1] `[std]` |
 | **Measure the door before buying** | A 57–58 cm balcony door won't pass a 60 × 60 cm machine without dismantling it | [YT-U1] |
 | **Services for two machines** | Two sockets (15 A), a two-way angle valve for both inlets, and a drain standpipe each | [YT-U1] |
 | **Utility beside the kitchen sink** | Makes loading the dishwasher and moving vessels easy | [YT-U1] |

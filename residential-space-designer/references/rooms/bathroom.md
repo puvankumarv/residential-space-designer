@@ -45,7 +45,7 @@ Mirror cabinet across the full wall; a niche in the shower wall (non-load-bearin
 | Pattern | How | Source |
 |---|---|---|
 | **WC not beside the head of the bath** | Put the basin between them, or use a double-ended bath with central taps | [YT-B1] |
-| **WC out of the door view** | Doors stay open: the first view from the door (and from the bed in an ensuite) should be the vanity, not the WC | [YT-B1], [YT-B2] |
+| **WC out of the door view** | Doors stay open: the first view from the door (and from the bed in an ensuite) should be the vanity, not the WC. ✔ The checker warns when the toilet is in line with the door and nothing tall hides it | [YT-B1], [YT-B2] |
 | **Use the stud walls** | Niches, recessed mirrors and lighting in wall cavities; a short or half wall can create shower headroom or a clean bath end | [YT-B1], [YT-B2] |
 | **Niche off the shower-head wall** | The supply pipes run down that wall; put niches on an adjacent or opposite wall | [YT-B1] |
 | **A ledge by the basin** | Undermount basin or a shelf under the mirror, so there's somewhere to put things | [YT-B1] |
