@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Search the skill's design patterns. Standard library only.
 
-Usage: python3 design_patterns.py [query words] [--room kitchen] [--limit 8]
+Usage: python3 design_patterns.py [query words] [--room kitchen] [--limit 8] [--json]
 
 Three kinds of entry, all read straight from the reference markdown so the
 references stay the one source of truth:
@@ -130,6 +130,8 @@ def main():
     for a in it:
         if a in ("--room", "--limit"):
             opts[a] = next(it, None)
+        elif a == "--json":
+            opts[a] = True
         elif a in ("-h", "--help"):
             print(__doc__)
             sys.exit(0)
@@ -139,6 +141,9 @@ def main():
         found = search(" ".join(args), opts.get("--room"), int(opts.get("--limit") or 8))
     except ValueError as e:
         sys.exit(str(e))
+    if opts.get("--json"):  # same shape as the MCP tool's structured result
+        print(json.dumps({"count": len(found), "patterns": found}, indent=2, ensure_ascii=False))
+        return
     for r in found:
         vids = ", ".join(v["url"] for v in r["videos"])
         print(f"[{r['room']}] {r['pattern']}: {r['how']}  ({r['sources']}){'  ' + vids if vids else ''}")

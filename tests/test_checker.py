@@ -184,6 +184,16 @@ class TestRoomTypeRules(unittest.TestCase):
         msgs = run(L).warns
         self.assertFalse(any("to open and load" in m for m in msgs), msgs)
 
+    def test_tv_viewing_distance(self):
+        """A screen too small for the sofa distance gets a warning; no screen size, no check [SMPTE]."""
+        L = load("examples/studio-apartment.json")
+        self.assertFalse(has(run(L).warns, "fills 30° of view"))        # tv_unit gives no screen_in
+        self.assertAlmostEqual(cl.tv_max_distance(50), 2.07, places=2)   # 50-inch: about 6.8 ft
+        el(L, "tv")["screen_in"] = 32                                    # sofa to TV is about 3.3 m
+        self.assertTrue(has(run(L).warns, "fills 30° of view"))
+        el(L, "tv")["screen_in"] = 85
+        self.assertFalse(has(run(L).warns, "fills 30° of view"))
+
     def test_kitchen_triangle(self):
         L = load("examples/galley-kitchen.json")
         L["room"]["depth"] = 5.5

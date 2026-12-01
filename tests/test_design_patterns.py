@@ -78,6 +78,18 @@ class TestPatterns(unittest.TestCase):
         self.assertTrue(call({"room": "garage"})["isError"])
         self.assertTrue(call({"limit": 0})["isError"])
 
+    def test_command_line_json(self):
+        import subprocess
+        r = subprocess.run([sys.executable, str(SKILL / "scripts" / "design_patterns.py"), "fridge", "--room", "kitchen",
+                            "--limit", "2", "--json"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        out = json.loads(r.stdout)
+        self.assertEqual(out["count"], len(out["patterns"]))
+        self.assertTrue(all(p["room"] == "kitchen" for p in out["patterns"]))
+        bad = subprocess.run([sys.executable, str(SKILL / "scripts" / "design_patterns.py"), "--room", "garage"],
+                             capture_output=True, text=True)
+        self.assertNotEqual(bad.returncode, 0)
+
     def test_yt_source_tag_is_documented(self):
         self.assertIn("**[YT]**", (REFS / "sources.md").read_text())
 

@@ -12,6 +12,7 @@ read: {"errors": [...], "warnings": [...], "ok": bool}, plus "plans" with
 --plan. Standard library only.
 """
 import json
+import math
 import sys
 
 EPS = 0.005
@@ -307,6 +308,29 @@ def check_appliance_fronts(room, els, solid, rep):
                      "beside the open door; in a narrow balcony turn it to face along the length [YT-U1] [std]")
 
 
+TV_VIEW_ANGLE = 30.0                  # [SMPTE] degrees of view the screen should fill, at least
+WIDTH_PER_INCH = 0.0254 * 16 / (16 ** 2 + 9 ** 2) ** 0.5   # 16:9 screen width per inch of diagonal, m
+
+
+def tv_max_distance(screen_in):
+    """Farthest seat at which a 16:9 screen still fills TV_VIEW_ANGLE degrees of view."""
+    return (screen_in * WIDTH_PER_INCH / 2) / math.tan(math.radians(TV_VIEW_ANGLE / 2))
+
+
+def check_tv_distance(els, rep):
+    """The nearest sofa should sit close enough for the screen to fill about 30° of view [SMPTE] [YT-L2]."""
+    sofas = [e for e in els if e["type"] in ("sofa", "seat")]
+    for tv in (e for e in els if e.get("screen_in")):
+        if not sofas:
+            continue
+        tx, ty = centre(tv)
+        dist = min(((centre(s)[0] - tx) ** 2 + (centre(s)[1] - ty) ** 2) ** 0.5 for s in sofas)
+        best = tv_max_distance(tv["screen_in"])
+        if dist > best + EPS:
+            rep.warn(f"{tv['id']}: sofa {dist:.2f} m from a {tv['screen_in']:g}\" screen; within {best:.2f} m it fills "
+                     f"{TV_VIEW_ANGLE:g}° of view, or choose a larger screen [SMPTE] [YT-L2]")
+
+
 def check_room_type(layout, solid, rep):
     room = layout["room"]
     rtype = room.get("type", "bedroom")
@@ -395,6 +419,7 @@ def check_room_type(layout, solid, rep):
             gaps = [g for g in gaps if g < 2.0]
             if gaps and not COFFEE_GAP[0] - EPS <= min(gaps) <= COFFEE_GAP[1] + EPS:
                 rep.warn(f"{t['id']}: {min(gaps):.2f} m from sofa, outside {COFFEE_GAP[0]}–{COFFEE_GAP[1]} m [RET-L]")
+        check_tv_distance(els, rep)
 
     for s in (e for e in els if e["type"] == "stairs"):
         rise, tread = s.get("rise"), s.get("tread")

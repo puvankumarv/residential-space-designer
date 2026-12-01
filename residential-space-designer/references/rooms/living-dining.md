@@ -46,7 +46,7 @@ A TV wall with closed cabinets and open display niches; window-seat storage; pla
 | **Pull the sofa off the wall** | 20–30 cm off the wall in small rooms; float it with a console behind in large rooms | [YT-L2] `[std]` |
 | **Anchor and enclose** | Coffee table in the middle, side tables and lamps beside seats so each seat feels enclosed | [YT-L1] |
 | **Rug holds the group** | At least the front legs of every main seat on the rug | [YT-L1], [YT-L2] |
-| **TV at seated eye level** | Centre of the screen near seated eye height; a screen filling about 30° of view puts a 50-inch TV within about 2.1 m | [YT-L2] (SMPTE guidance) |
+| **TV at seated eye level** | Centre of the screen near seated eye height; a screen filling about 30° of view puts a 50-inch TV within about 2.1 m. ✔ Give the TV unit `screen_in` and the checker warns when the sofa is farther | [YT-L2] (SMPTE guidance) |
 | **Vary heights and light** | Mix tall and low pieces; layer lamps instead of one ceiling light | [YT-L2] |
 
 ## Reveal order

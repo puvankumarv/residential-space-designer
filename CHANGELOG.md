@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Checker:** with a TV unit's new optional `screen_in` (diagonal, inches), warns when the nearest sofa is farther than the distance at which a 16:9 screen fills 30° of view `[SMPTE]` `[YT-L2]` (about 2.1 m for 50 inches). New `[SMPTE]` row in `sources.md`.
+- **`design_patterns.py --json`** prints the same structured result as the MCP tool.
+- **Website and README:** checker lists now include the fridge, toilet-in-view, utility-appliance and TV-distance checks.
 - **Checker:** warns when a bathroom's toilet is in full view of the open door and nothing tall hides it `[YT-B1]`, and checks free space in front of washers, dryers and dishwashers in utility, laundry and balcony rooms (0.9 m, 1.5 m for a dishwasher; `[std]`, `[YT-U1]`).
 - **README:** lists `plan_drawing.py`, `furniture.py`, `design_patterns.py` and the room-video notes.
 - **`find_design_patterns` covers bedrooms and diagnostics:** it now also reads the "Symptom → Usual fix" tables (bedroom, kitchen, bathroom, living) and the bedroom archetype layouts, and links the 100 renovation Shorts (`[DI n]`, "Seen in" lists) to YouTube. 104 entries in all, each tagged `pattern`, `fix` or `archetype`.

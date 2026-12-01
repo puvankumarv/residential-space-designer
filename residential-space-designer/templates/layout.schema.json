@@ -415,6 +415,12 @@
           "headroom": {
             "type": "number",
             "description": "stairs: clear headroom above the pitch line (m)"
+          },
+          "screen_in": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 150,
+            "description": "TV units: screen diagonal in inches. The checker warns when the main sofa is farther than the distance at which a 16:9 screen fills 30° of view [SMPTE]."
           }
         }
       }

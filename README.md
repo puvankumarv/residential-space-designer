@@ -56,12 +56,12 @@ For a whole home it first makes a **home plan** (rooms, adjacency, circulation),
 - **Kitchens:** work-aisle and walkway widths, work-triangle legs and total, and a fridge splitting a worktop run.
 - **Bathrooms:** toilet side and front clearance, basin clearance, shower size and entry clearance, and a toilet in full view of the door.
 - **Utility, laundry and balconies:** room in front of washers, dryers and dishwashers to open and load.
-- **Living rooms:** distance from the sofa to the coffee table.
+- **Living rooms:** distance from the sofa to the coffee table, and from the sofa to the TV for its screen size (`screen_in`).
 - **Stairs:** riser, tread, width and headroom.
 - **Windows:** fall protection on high floors, and climbable furniture under windows.
 - **Structure:** niches in load-bearing walls.
 
-Each rule cites its source: CPSC, EN 747, IRC, NKBA, Neufert/Panero, IES, or the room-video research `[YT]` (see `references/sources.md`). Values no code confirms are tagged `[std]`.
+Each rule cites its source: CPSC, EN 747, IRC, NKBA, Neufert/Panero, IES, SMPTE, or the room-video research `[YT]` (see `references/sources.md`). Values no code confirms are tagged `[std]`.
 
 ## Install
 
