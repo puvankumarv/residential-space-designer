@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Checker:** warns when a bathroom cabinet over the basin projects more than half as far as the basin `[YT-B1]` `[std]`.
+- **Architectural plans:** TV units show their screen size (from `screen_in`) in the label and hover title.
+- **Website:** "What's new" links to this changelog from the footer and phone menu; the announcement bar points to pattern search.
 - **Checker:** with a TV unit's new optional `screen_in` (diagonal, inches), warns when the nearest sofa is farther than the distance at which a 16:9 screen fills 30° of view `[SMPTE]` `[YT-L2]` (about 2.1 m for 50 inches). New `[SMPTE]` row in `sources.md`.
 - **`design_patterns.py --json`** prints the same structured result as the MCP tool.
 - **Website and README:** checker lists now include the fridge, toilet-in-view, utility-appliance and TV-distance checks.

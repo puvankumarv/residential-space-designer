@@ -259,6 +259,26 @@ VIEW_BLOCKERS = {"partition", "divider", "door", "cabinet", "wardrobe", "closet"
 VIEW_BLOCK_H = 1.2   # a unit at least this tall hides what's behind it from a standing person
 
 
+MIRROR_CAB_SHARE = 0.5   # [std] a cabinet over a basin projects at most half as far as the basin
+
+
+def check_mirror_cabinet_depth(els, rep):
+    """A deep cabinet over a shallow basin is in your face when you lean in [YT-B1]."""
+    for b in (e for e in els if e["type"] in ("vanity", "basin") and fronts(e)):
+        along_x = fronts(b)[0] in ("+x", "-x")
+        bx0, bx1, by0, by1 = rect(b)
+        for c in els:
+            if c["type"] not in ("cabinet", "mirror") or not 1.0 <= (c.get("z", 0) or 0) <= 1.8:
+                continue
+            cx0, cx1, cy0, cy1 = rect(c)
+            if min(bx1, cx1) - max(bx0, cx0) <= EPS or min(by1, cy1) - max(by0, cy0) <= EPS:
+                continue  # not above this basin
+            basin, cab = (b["w"], c["w"]) if along_x else (b["d"], c["d"])
+            if cab > MIRROR_CAB_SHARE * basin + EPS:
+                rep.warn(f"{c['id']}: cabinet projects {cab:.2f} m over a {basin:.2f} m-deep basin; keep it within "
+                         f"{MIRROR_CAB_SHARE * basin:.2f} m so it isn't in your face at the basin [YT-B1] [std]")
+
+
 def check_wc_door_view(room, els, rep):
     """The toilet shouldn't be the first thing seen through an open bathroom door [YT-B1, YT-B2]."""
     W, D = room["width"], room["depth"]
@@ -380,6 +400,7 @@ def check_room_type(layout, solid, rep):
 
     if rtype == "bathroom":
         check_wc_door_view(room, els, rep)
+        check_mirror_cabinet_depth(els, rep)
         for e in els:
             t = e["type"]
             if t in ("toilet", "vanity", "shower", "bathtub") and not e.get("front"):

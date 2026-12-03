@@ -49,7 +49,7 @@ Mirror cabinet across the full wall; a niche in the shower wall (non-load-bearin
 | **Use the stud walls** | Niches, recessed mirrors and lighting in wall cavities; a short or half wall can create shower headroom or a clean bath end | [YT-B1], [YT-B2] |
 | **Niche off the shower-head wall** | The supply pipes run down that wall; put niches on an adjacent or opposite wall | [YT-B1] |
 | **A ledge by the basin** | Undermount basin or a shelf under the mirror, so there's somewhere to put things | [YT-B1] |
-| **Mirror cabinet depth** | A cabinet deeper than the basin below hits your head; keep it shallower than the basin projection | [YT-B1] |
+| **Mirror cabinet depth** | A cabinet deeper than the basin below hits your head; keep it shallower than the basin projection. ✔ The checker warns when it projects more than half as far as the basin `[std]` | [YT-B1] |
 | **Check headroom under slopes** | Include the shower tray step and drainage below when checking head height | [YT-B1] |
 | **WC on a stud wall** | Back-to-wall (floor-standing) rather than wall-hung; wall-hung needs a frame that carries the load | [YT-B1] |
 | **Small-room plans** | Linear (one wall, about 1.5 × 2.4 m), corner shower with a sliding glass panel, curbless wet room to a linear drain, or a raised shower zone to split wet and dry | [YT-B2] |

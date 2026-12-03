@@ -194,6 +194,13 @@ class TestRoomTypeRules(unittest.TestCase):
         el(L, "tv")["screen_in"] = 85
         self.assertFalse(has(run(L).warns, "fills 30° of view"))
 
+    def test_mirror_cabinet_depth(self):
+        """A cabinet over the basin deeper than half the basin gets a warning [YT-B1]."""
+        L = load("examples/compact-bathroom.json")
+        self.assertFalse(has(run(L).warns, "cabinet projects"))         # 0.15 m over a 0.45 m vanity
+        el(L, "mirror_cab")["w"] = 0.35
+        self.assertTrue(has(run(L).warns, "cabinet projects"))
+
     def test_kitchen_triangle(self):
         L = load("examples/galley-kitchen.json")
         L["room"]["depth"] = 5.5

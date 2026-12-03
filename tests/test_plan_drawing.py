@@ -82,6 +82,14 @@ class TestPlanDrawing(unittest.TestCase):
         if door.get("swing") == "out" and door["wall"] == "S":
             self.assertAlmostEqual(h(pd.render(L)) - h(pd.render(inward)), door["width"] * pd.SCALE, delta=1)
 
+    def test_tv_screen_size_label(self):
+        L = example("studio-apartment.json")
+        next(e for e in L["elements"] if e["id"] == "tv")["screen_in"] = 55
+        svg = pd.render(L)
+        tv = groups(svg)["tv"]
+        self.assertIn("55-inch screen", tv.find(NS + "title").text)
+        self.assertTrue(any("55\u2033" in (t.text or "") for t in tv.iter(NS + "text")))
+
     def test_no_style_leaves_theming_to_the_page(self):
         L = example("twins-offset-loft.json")
         self.assertIn("<style>", pd.render(L))

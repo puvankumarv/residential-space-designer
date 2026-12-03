@@ -274,7 +274,10 @@ def _short(e):
     short = _name(e)
     for cut in (",", "+", "(", " with ", " under ", " doubles "):
         short = short.split(cut)[0]
-    return short.strip()
+    short = short.strip()
+    if e.get("screen_in"):  # TV units: show the screen size
+        short += f" · {e['screen_in']:g}\u2033"
+    return short
 
 
 def _label(dr, e):
@@ -392,6 +395,8 @@ def _furniture(dr, view):
         up = e in raised
         label = _name(e)
         title = f"{label} · {e['w']:.2f} × {e['d']:.2f} m, {e.get('h', 0):.2f} m high" + (f", {e.get('z', 0):.2f} m up" if up else "")
+        if e.get("screen_in"):
+            title += f", {e['screen_in']:g}-inch screen"
         x0, x1, y0, y1 = cl.rect(e)
         (px0, py0), (px1, py1) = dr.P(x0, y1), dr.P(x1, y0)
         g = [f'<g class="d-el" data-id="{escape(e["id"])}"><title>{escape(title)}</title>']
