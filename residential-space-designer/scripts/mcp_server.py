@@ -102,6 +102,7 @@ METRICS_SCHEMA = {
         "glazing_m2": {"type": "number"}, "glazing_ratio": {"type": "number"},
         "meets_irc_glazing_8pct": {"type": "boolean", "description": "IRC R303.1: glazing at least 8% of floor area."},
         "elements_per_zone": {"type": "object"},
+        "tv": {"type": ["object", "null"], "description": "With a TV unit's screen_in: sofa distance, the farthest seat for a 30° view [SMPTE], and ok."},
         "check": {"type": "object"},
     },
     "required": ["floor_area_m2", "free_floor_pct", "storage_volume_m3", "sleeping_places", "glazing_ratio", "check"],
@@ -134,7 +135,7 @@ TOOLS = [
         "description": (
             "Measure how well a layout uses its room: floor area, free floor (m² and %), storage volume, "
             "wardrobe hanging rail, sleeping places, seats, worktop run, doors, windows, glazing ratio "
-            "against the IRC 8% rule, elements per zone, and the error/warning counts."
+            "against the IRC 8% rule, elements per zone, TV viewing distance when a screen size is given, and the error/warning counts."
         ),
         "inputSchema": {"type": "object", "properties": {"layout": LAYOUT_ARG, "state": STATE_ARG}, "required": ["layout"]},
         "outputSchema": METRICS_SCHEMA,

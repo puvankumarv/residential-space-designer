@@ -243,6 +243,14 @@ class TestNewTools(unittest.TestCase):
         self.assertTrue(m["meets_irc_glazing_8pct"])
         self.assertTrue(m["check"]["ok"])
 
+    def test_metrics_tv_distance(self):
+        L = example("studio-apartment.json")
+        self.assertIsNone(call("room_metrics", {"layout": L})["structuredContent"]["tv"])
+        next(e for e in L["elements"] if e["id"] == "tv")["screen_in"] = 55
+        tv = call("room_metrics", {"layout": L})["structuredContent"]["tv"]
+        self.assertEqual(tv["max_distance_m"], 2.27)
+        self.assertFalse(tv["ok"])                                       # the sofa is about 3.3 m away
+
     def test_metrics_follow_the_state(self):
         L = example("studio-apartment.json")
         day = call("room_metrics", {"layout": L, "state": "day"})["structuredContent"]

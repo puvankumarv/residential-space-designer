@@ -201,6 +201,15 @@ class TestRoomTypeRules(unittest.TestCase):
         el(L, "mirror_cab")["w"] = 0.35
         self.assertTrue(has(run(L).warns, "cabinet projects"))
 
+    def test_island_needs_room(self):
+        """An island in a room under about 3.6 m across gets a warning [YT-K1]."""
+        L = load("examples/galley-kitchen.json")                    # 2.4 m wide
+        L["elements"].append({"id": "isle", "type": "island", "x": 0.9, "y": 1.5, "z": 0, "w": 0.6, "d": 1.2, "h": 0.9,
+                              "front": ["+x", "-x"]})
+        self.assertTrue(has(run(L).warns, "across the island"))
+        L["room"]["width"] = 4.0
+        self.assertFalse(has(run(L).warns, "across the island"))
+
     def test_kitchen_triangle(self):
         L = load("examples/galley-kitchen.json")
         L["room"]["depth"] = 5.5

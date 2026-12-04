@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Checker:** warns about a kitchen island in a room under about 3.6 m across it `[YT-K1]`.
+- **`room_metrics`:** reports TV viewing distance (sofa distance, the 30° limit, ok) when a TV unit gives `screen_in`.
+- **Tests:** every source tag the checker prints must be documented in `sources.md` or the video map.
 - **Checker:** warns when a bathroom cabinet over the basin projects more than half as far as the basin `[YT-B1]` `[std]`.
 - **Architectural plans:** TV units show their screen size (from `screen_in`) in the label and hover title.
 - **Website:** "What's new" links to this changelog from the footer and phone menu; the announcement bar points to pattern search.

@@ -73,6 +73,15 @@ def metrics(layout, state=None):
     for e in els:
         if e.get("zone"):
             zones[e["zone"]] = zones.get(e["zone"], 0) + 1
+    tv = None
+    screens = [e for e in els if e.get("screen_in")]
+    sofas = [e for e in els if e["type"] in ("sofa", "seat")]
+    if screens and sofas:
+        t = screens[0]
+        tx, ty = cl.centre(t)
+        dist = min(((cl.centre(s)[0] - tx) ** 2 + (cl.centre(s)[1] - ty) ** 2) ** 0.5 for s in sofas)
+        best = cl.tv_max_distance(t["screen_in"])
+        tv = {"screen_in": t["screen_in"], "sofa_distance_m": _r(dist), "max_distance_m": _r(best), "ok": dist <= best + cl.EPS}
     rep = cl.check_all(layout)
     return {
         "state": state,
@@ -93,6 +102,7 @@ def metrics(layout, state=None):
         "glazing_ratio": _r(glazing / floor_area, 3),
         "meets_irc_glazing_8pct": glazing / floor_area >= IRC_GLAZING,
         "elements_per_zone": zones,
+        "tv": tv,
         "check": {"errors": len(rep.errors), "warnings": len(rep.warns), "ok": not rep.errors},
     }
 

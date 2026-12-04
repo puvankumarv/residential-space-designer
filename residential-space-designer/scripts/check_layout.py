@@ -232,6 +232,18 @@ TOUCH = 0.05      # elements this close count as one run
 RUN_OVERLAP = 0.2  # and must share at least this much depth
 
 
+ISLAND_ROOM_MIN = 3.6   # [YT-K1] room width before an island stops being an obstacle
+
+
+def check_island_room(room, els, rep):
+    """An island needs a room about 3.6 m wide across it, or it becomes an obstacle [YT-K1]."""
+    for i in (e for e in els if e["type"] == "island"):
+        across = room["depth"] if i["w"] >= i["d"] else room["width"]
+        if across < ISLAND_ROOM_MIN - EPS:
+            rep.warn(f"{i['id']}: room is {across:.2f} m across the island, under about {ISLAND_ROOM_MIN} m; "
+                     "consider a galley, L or peninsula instead [YT-K1]")
+
+
 def check_fridge_mid_run(els, rep):
     """A fridge with worktop on both sides along its run splits the counter in two [YT-K1]."""
     for f in (e for e in els if e["type"] == "fridge"):
@@ -394,6 +406,7 @@ def check_room_type(layout, solid, rep):
         else:
             rep.warn("kitchen without sink, cooktop and fridge; work triangle not checked")
         check_fridge_mid_run(els, rep)
+        check_island_room(room, els, rep)
 
     if rtype in ("laundry", "utility", "balcony"):
         check_appliance_fronts(room, els, solid, rep)
