@@ -232,6 +232,72 @@ TOUCH = 0.05      # elements this close count as one run
 RUN_OVERLAP = 0.2  # and must share at least this much depth
 
 
+def _segments_cross(p1, p2, q1, q2):
+    def orient(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    d1, d2 = orient(q1, q2, p1), orient(q1, q2, p2)
+    d3, d4 = orient(p1, p2, q1), orient(p1, p2, q2)
+    return (d1 * d2 < 0) and (d3 * d4 < 0)
+
+
+def _in_triangle(p, tri):
+    a, b, c = tri
+    def s(u, v, w):
+        return (u[0] - w[0]) * (v[1] - w[1]) - (v[0] - w[0]) * (u[1] - w[1])
+    d1, d2, d3 = s(p, a, b), s(p, b, c), s(p, c, a)
+    neg, pos = d1 < 0 or d2 < 0 or d3 < 0, d1 > 0 or d2 > 0 or d3 > 0
+    return not (neg and pos)
+
+
+def rect_hits_triangle(r, tri):
+    """Does an axis-aligned rect (x0, x1, y0, y1) overlap a triangle?"""
+    x0, x1, y0, y1 = r
+    corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    if any(_in_triangle(c, tri) for c in corners):
+        return True
+    if any(x0 < p[0] < x1 and y0 < p[1] < y1 for p in tri):
+        return True
+    edges = list(zip(corners, corners[1:] + corners[:1]))
+    return any(_segments_cross(a, b, tri[i], tri[(i + 1) % 3]) for a, b in edges for i in range(3))
+
+
+def check_routes_through_kitchen(els, rep):
+    """A walking route through the sink–hob–fridge triangle makes the cook stop for every passer-by [YT-K1]."""
+    pts = []
+    for t in ("sink", "cooktop", "fridge"):
+        found = [e for e in els if e["type"] == t]
+        if not found:
+            return
+        pts.append(centre(found[0]))
+    area = abs((pts[1][0] - pts[0][0]) * (pts[2][1] - pts[0][1]) - (pts[2][0] - pts[0][0]) * (pts[1][1] - pts[0][1])) / 2
+    if area < 0.05:
+        return  # one-wall kitchen: no triangle to cross
+    for r in (e for e in els if e["type"] == "route"):
+        if rect_hits_triangle(rect(r), pts):
+            rep.warn(f"route {r['id']} crosses the sink–hob–fridge triangle; move the access so traffic "
+                     "passes outside the work zone [YT-K1]")
+
+
+def check_routes_through_seating(els, rep):
+    """The path should go around the conversation, not between the sofa and the coffee table [YT-L2]."""
+    routes = [e for e in els if e["type"] == "route"]
+    if not routes:
+        return
+    for s in (e for e in els if e["type"] == "sofa" and e.get("front")):
+        d = fronts(s)[0]
+        sx0, sx1, sy0, sy1 = rect(s)
+        for t in (e for e in els if e["type"] == "coffee_table"):
+            tx0, tx1, ty0, ty1 = rect(t)
+            zone = {"+x": (sx1, tx1, sy0, sy1), "-x": (tx0, sx0, sy0, sy1),
+                    "+y": (sx0, sx1, sy1, ty1), "-y": (sx0, sx1, ty0, sy0)}[d]
+            if zone[1] - zone[0] <= EPS or zone[3] - zone[2] <= EPS or (zone[1] - zone[0]) * (zone[3] - zone[2]) > 6:
+                continue  # table isn't in front of this sofa
+            for r in routes:
+                if xy_overlap(rect(r), zone):
+                    rep.warn(f"route {r['id']} runs between {s['id']} and {t['id']}; take the path around the "
+                             "seating group, not through it [YT-L2]")
+
+
 ISLAND_ROOM_MIN = 3.6   # [YT-K1] room width before an island stops being an obstacle
 
 
@@ -407,6 +473,7 @@ def check_room_type(layout, solid, rep):
             rep.warn("kitchen without sink, cooktop and fridge; work triangle not checked")
         check_fridge_mid_run(els, rep)
         check_island_room(room, els, rep)
+        check_routes_through_kitchen(els, rep)
 
     if rtype in ("laundry", "utility", "balcony"):
         check_appliance_fronts(room, els, solid, rep)
@@ -454,6 +521,7 @@ def check_room_type(layout, solid, rep):
             if gaps and not COFFEE_GAP[0] - EPS <= min(gaps) <= COFFEE_GAP[1] + EPS:
                 rep.warn(f"{t['id']}: {min(gaps):.2f} m from sofa, outside {COFFEE_GAP[0]}–{COFFEE_GAP[1]} m [RET-L]")
         check_tv_distance(els, rep)
+        check_routes_through_seating(els, rep)
 
     for s in (e for e in els if e["type"] == "stairs"):
         rise, tread = s.get("rise"), s.get("tread")

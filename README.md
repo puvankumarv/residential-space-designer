@@ -53,10 +53,10 @@ For a whole home it first makes a **home plan** (rooms, adjacency, circulation),
 
 - **Every room:** collisions, room bounds, door swings, clearance in front of furniture, outlets near beds and desks, day/night states for convertible furniture.
 - **Sleeping areas:** raised-bed guardrails, access and headroom, upper-bed age, lower-bunk headroom, bedside access, an escape window for every sleeping area (including rooms split by partitions).
-- **Kitchens:** work-aisle and walkway widths, work-triangle legs and total, a fridge splitting a worktop run, and an island in a room too narrow for one.
+- **Kitchens:** work-aisle and walkway widths, work-triangle legs and total, a fridge splitting a worktop run, an island in a room too narrow for one, and a walking route through the work triangle.
 - **Bathrooms:** toilet side and front clearance, basin clearance, shower size and entry clearance, a toilet in full view of the door, and a mirror cabinet that sticks out too far over the basin.
 - **Utility, laundry and balconies:** room in front of washers, dryers and dishwashers to open and load.
-- **Living rooms:** distance from the sofa to the coffee table, and from the sofa to the TV for its screen size (`screen_in`).
+- **Living rooms:** distance from the sofa to the coffee table, from the sofa to the TV for its screen size (`screen_in`), and a walking route between the sofa and the coffee table.
 - **Stairs:** riser, tread, width and headroom.
 - **Windows:** fall protection on high floors, and climbable furniture under windows.
 - **Structure:** niches in load-bearing walls.

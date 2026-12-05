@@ -39,7 +39,7 @@ A TV wall with closed cabinets and open display niches; window-seat storage; pla
 | Pattern | How | Source |
 |---|---|---|
 | **Paths first** | Map the routes people will take before placing anything; seating goes in the quiet pockets left over, dining in the next one, desks or shelves on slim edges | [YT-L1] |
-| **Path around, not through** | Main path about 0.9 m, kept to the edge of the seating group so nobody walks between two chairs | [YT-L2], agrees with [NKBA] walkway |
+| **Path around, not through** | Main path about 0.9 m, kept to the edge of the seating group so nobody walks between two chairs. ✔ The checker warns when a `route` runs between the sofa and the coffee table | [YT-L2], agrees with [NKBA] walkway |
 | **Align to an axis** | Centre the seating on a window, fireplace or wall, and the table on a window or light point; loosen once it works | [YT-L1] |
 | **First view and seat views** | From the entrance, show the seating group, not the TV or kitchen; from the sofa, look at a window or calm wall, not the kitchen or WC door | [YT-L1] |
 | **Faces first, screen second** | Seats in a U or loose circle within conversation distance; mix chair types; dining chairs can join for guests | [YT-L1], [YT-L2] |

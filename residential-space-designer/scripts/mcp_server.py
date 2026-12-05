@@ -207,6 +207,8 @@ TOOLS = [
             "properties": {
                 "query": {"type": "string", "description": "What you're looking for, in plain words."},
                 "room": {"type": "string", "enum": dp.ROOMS, "description": "Limit to one room or region."},
+                "kind": {"type": "string", "enum": list(dp.KINDS),
+                         "description": "pattern (proven moves), fix (symptom → usual fix) or archetype (bedroom layouts)."},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 30, "default": 8},
             },
         },
@@ -461,14 +463,16 @@ def compare_layouts(args):
 
 
 def find_design_patterns(args):
-    query, room, limit = args.get("query", ""), args.get("room"), args.get("limit", 8)
+    query, room, limit, kind = args.get("query", ""), args.get("room"), args.get("limit", 8), args.get("kind")
     if not isinstance(query, str):
         raise ToolError("query must be a string")
     if room is not None and room not in dp.ROOMS:
         raise ToolError(f"room must be one of {dp.ROOMS}")
     if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 30:
         raise ToolError("limit must be a whole number from 1 to 30")
-    found = dp.search(query, room, limit)
+    if kind is not None and kind not in dp.KINDS:
+        raise ToolError(f"kind must be one of {list(dp.KINDS)}")
+    found = dp.search(query, room, limit, kind)
     return structured({"count": len(found), "patterns": [
         {k: r[k] for k in ("kind", "room", "pattern", "how", "sources", "file", "videos")} for r in found]})
 

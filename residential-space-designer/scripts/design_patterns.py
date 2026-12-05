@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Search the skill's design patterns. Standard library only.
 
-Usage: python3 design_patterns.py [query words] [--room kitchen] [--limit 8] [--json]
+Usage: python3 design_patterns.py [query words] [--room kitchen] [--limit 8] [--kind fix] [--json]
 
 Three kinds of entry, all read straight from the reference markdown so the
 references stay the one source of truth:
@@ -105,14 +105,21 @@ def _words(text):
     return {w for w in re.findall(r"[a-z0-9]+", text.lower()) if w not in STOP and len(w) > 1}
 
 
-def search(query="", room=None, limit=8):
+KINDS = ("pattern", "fix", "archetype")
+
+
+def search(query="", room=None, limit=8, kind=None):
     """Patterns ranked by how many query words they share (pattern name counts double)."""
     if room is not None and room not in ROOMS:
         raise ValueError(f"unknown room {room!r}; rooms are {ROOMS}")
+    if kind is not None and kind not in KINDS:
+        raise ValueError(f"unknown kind {kind!r}; kinds are {list(KINDS)}")
     q = _words(query or "")
     hits = []
     for r in load():
         if room and r["room"] != room:
+            continue
+        if kind and r["kind"] != kind:
             continue
         name, body = _words(r["pattern"]), _words(r["how"] + " " + r["section"])
         score = 2 * len(q & name) + len(q & body) if q else 1
@@ -128,7 +135,7 @@ def main():
     args, opts = [], {}
     it = iter(sys.argv[1:])
     for a in it:
-        if a in ("--room", "--limit"):
+        if a in ("--room", "--limit", "--kind"):
             opts[a] = next(it, None)
         elif a == "--json":
             opts[a] = True
@@ -138,7 +145,7 @@ def main():
         else:
             args.append(a)
     try:
-        found = search(" ".join(args), opts.get("--room"), int(opts.get("--limit") or 8))
+        found = search(" ".join(args), opts.get("--room"), int(opts.get("--limit") or 8), opts.get("--kind"))
     except ValueError as e:
         sys.exit(str(e))
     if opts.get("--json"):  # same shape as the MCP tool's structured result

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Checker:** warns when a `route` crosses the sink–hob–fridge triangle `[YT-K1]`, or runs between the sofa and the coffee table `[YT-L2]`.
+- **`find_design_patterns`:** new `kind` filter (`pattern`, `fix`, `archetype`), also `--kind` on the command line.
 - **Checker:** warns about a kitchen island in a room under about 3.6 m across it `[YT-K1]`.
 - **`room_metrics`:** reports TV viewing distance (sofa distance, the 30° limit, ok) when a TV unit gives `screen_in`.
 - **Tests:** every source tag the checker prints must be documented in `sources.md` or the video map.

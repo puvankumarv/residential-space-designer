@@ -210,6 +210,28 @@ class TestRoomTypeRules(unittest.TestCase):
         L["room"]["width"] = 4.0
         self.assertFalse(has(run(L).warns, "across the island"))
 
+    def test_route_through_kitchen_triangle(self):
+        """A route across the aisle between sink, hob and fridge warns; one past the end of the runs doesn't [YT-K1]."""
+        L = load("examples/galley-kitchen.json")
+        route = {"id": "to_garden", "type": "route", "x": 0.6, "y": 1.4, "z": 0, "w": 1.2, "d": 0.6, "h": 0.01}
+        L["elements"].append(route)
+        self.assertTrue(has(run(L).warns, "crosses the sink–hob–fridge triangle"))
+        route["y"], route["d"] = 2.95, 0.25          # past the triangle's far corner (sink centre at y 2.6)
+        self.assertFalse(has(run(L).warns, "crosses the sink–hob–fridge triangle"))
+
+    def test_route_through_seating(self):
+        """A route between the sofa and the coffee table warns [YT-L2]."""
+        L = load("examples/studio-apartment.json")
+        self.assertFalse(has(run(L).warns, "runs between"))
+        L["elements"].append({"id": "to_window", "type": "route", "x": 0.92, "y": 2.0, "z": 0, "w": 0.36, "d": 1.9, "h": 0.01})
+        self.assertTrue(has(run(L).warns, "runs between sofa and coffee"))
+
+    def test_rect_hits_triangle(self):
+        tri = [(0, 0), (4, 0), (0, 4)]
+        self.assertTrue(cl.rect_hits_triangle((1, 2, 1, 2), tri))      # inside
+        self.assertTrue(cl.rect_hits_triangle((-1, 5, 1, 1.5), tri))   # a band crossing it, no corner inside
+        self.assertFalse(cl.rect_hits_triangle((3, 4, 3, 4), tri))     # beyond the hypotenuse
+
     def test_kitchen_triangle(self):
         L = load("examples/galley-kitchen.json")
         L["room"]["depth"] = 5.5

@@ -90,6 +90,15 @@ class TestPatterns(unittest.TestCase):
                              capture_output=True, text=True)
         self.assertNotEqual(bad.returncode, 0)
 
+    def test_kind_filter(self):
+        fixes = dp.search("", kind="fix", limit=30)
+        self.assertTrue(fixes and all(r["kind"] == "fix" for r in fixes))
+        res = call({"query": "wardrobe", "kind": "archetype"})
+        self.assertTrue(all(p["kind"] == "archetype" for p in res["structuredContent"]["patterns"]))
+        self.assertTrue(call({"kind": "tip"})["isError"])
+        with self.assertRaises(ValueError):
+            dp.search("x", kind="tip")
+
     def test_yt_source_tag_is_documented(self):
         self.assertIn("**[YT]**", (REFS / "sources.md").read_text())
 
