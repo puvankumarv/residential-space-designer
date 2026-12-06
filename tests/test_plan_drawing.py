@@ -82,6 +82,13 @@ class TestPlanDrawing(unittest.TestCase):
         if door.get("swing") == "out" and door["wall"] == "S":
             self.assertAlmostEqual(h(pd.render(L)) - h(pd.render(inward)), door["width"] * pd.SCALE, delta=1)
 
+    def test_routes_are_drawn(self):
+        g = groups(pd.render(example("studio-apartment.json"), "night"))["entry_path"]
+        self.assertIn("walking route", g.find(NS + "title").text)
+        self.assertEqual(len([e for e in g.iter(NS + "polygon")]), 1)          # the arrow head
+        line = next(g.iter(NS + "line"))
+        self.assertGreater(float(line.get("y1")), float(line.get("y2")))       # starts at the door (S wall, bottom)
+
     def test_tv_screen_size_label(self):
         L = example("studio-apartment.json")
         next(e for e in L["elements"] if e["id"] == "tv")["screen_in"] = 55

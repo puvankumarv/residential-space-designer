@@ -373,6 +373,7 @@ class TestResourcesPromptsCompletions(unittest.TestCase):
         self.assertEqual(rpc("prompts/get", {"name": "design_room", "arguments": {}})["error"]["code"], -32602)
         review = rpc("prompts/get", {"name": "review_layout", "arguments": {"layout": "{}"}})["result"]
         self.assertIn("edit_layout", review["messages"][0]["content"]["text"])
+        self.assertIn("find_design_patterns", review["messages"][0]["content"]["text"])
 
     def test_completions(self):
         r = rpc("completion/complete", {"ref": {"type": "ref/prompt", "name": "design_room"},

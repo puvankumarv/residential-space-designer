@@ -18,6 +18,8 @@
 .d-fill-bath{fill:#22b3c9;fill-opacity:.13}.d-fill-store{fill:#8492a6;fill-opacity:.14}
 .d-fill-other{fill:#8492a6;fill-opacity:.08}
 .d-el:hover .d-line{stroke:#1f6feb}
+.d-route{fill:none;stroke:#1f6feb;stroke-width:1.6;stroke-dasharray:2 5;stroke-linecap:round}
+.d-route-head{fill:#1f6feb}.d-route-zone{fill:#1f6feb;fill-opacity:.05}
 </style>
 <rect class="d-bg" width="568" height="808"/>
 <rect class="d-floor" x="84.0" y="84.0" width="400.0" height="640.0"/>
@@ -33,6 +35,7 @@
 <g class="d-el" data-id="curtain"><title>Ceiling-track curtain · 4.00 × 0.02 m, 2.60 m high</title><polyline class="d-thin" points="484.0,333.7 474.0,332.3 464.0,333.7 454.0,332.3 444.0,333.7 434.0,332.3 424.0,333.7 414.0,332.3 404.0,333.7 394.0,332.3 384.0,333.7 374.0,332.3 364.0,333.7 354.0,332.3 344.0,333.7 334.0,332.3 324.0,333.7 314.0,332.3 304.0,333.7 294.0,332.3 284.0,333.7 274.0,332.3 264.0,333.7 254.0,332.3 244.0,333.7 234.0,332.3 224.0,333.7 214.0,332.3 204.0,333.7 194.0,332.3 184.0,333.7 174.0,332.3 164.0,333.7 154.0,332.3 144.0,333.7 134.0,332.3 124.0,333.7 114.0,332.3 104.0,333.7 94.0,332.3 84.0,333.7"/></g>
 <g class="d-el" data-id="bed_housing"><title>Wall-bed housing + wardrobes · 1.60 × 0.45 m, 2.20 m high</title><rect class="d-fill-store" x="149.0" y="84.0" width="160.0" height="45.0" rx="2"/><rect class="d-line" x="149.0" y="84.0" width="160.0" height="45.0" rx="2"/><line class="d-thin" x1="309.0" y1="124.0" x2="149.0" y2="124.0"/><line class="d-thin" x1="309.0" y1="84.0" x2="149.0" y2="124.0"/><line class="d-thin" x1="149.0" y1="84.0" x2="309.0" y2="124.0"/><text class="d-lab" x="229.0" y="110.5" text-anchor="middle">Wall-bed housing</text></g>
 <g class="d-el" data-id="bed"><title>Double wall bed · 1.40 × 2.00 m, 0.45 m high</title><rect class="d-fill-sleep" x="159.0" y="129.0" width="140.0" height="200.0" rx="2"/><rect class="d-line" x="159.0" y="129.0" width="140.0" height="200.0" rx="2"/><rect class="d-thin" x="231.5" y="135.0" width="62.5" height="28.0" rx="4.0"/><rect class="d-thin" x="164.0" y="135.0" width="62.5" height="28.0" rx="4.0"/><line class="d-thin" x1="299.0" y1="184.0" x2="159.0" y2="184.0"/><polyline class="d-thin" points="222.0,184.0 159.0,212.0 159.0,184.0"/><text class="d-lab" x="229.0" y="233.0" text-anchor="middle">Double wall bed</text></g>
+<g class="d-el d-route-g" data-id="entry_path"><title>Door to living · walking route, 0.75 m wide</title><rect class="d-route-zone" x="129.0" y="534.0" width="75.0" height="190.0" rx="4"/><line class="d-route" x1="166.5" y1="724.0" x2="166.5" y2="546.0"/><polygon class="d-route-head" points="166.5,538.0 172.5,548.0 160.5,548.0"/></g>
 <path class="d-wall" fill-rule="evenodd" d="M69.0,69.0H499.0V739.0H69.0Z M84.0,84.0V724.0H484.0V84.0Z"/>
 <clipPath id="wallclip"><path fill-rule="evenodd" d="M69.0,69.0H499.0V739.0H69.0Z M84.0,84.0V724.0H484.0V84.0Z"/></clipPath>
 <g clip-path="url(#wallclip)">

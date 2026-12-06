@@ -611,7 +611,8 @@ def prompts_get(params, modern):
             raise RpcError(-32602, "review_layout needs layout")
         return {"description": "Review a layout", "messages": [{"role": "user", "content": {"type": "text", "text": (
             "Review this room layout. Run validate_layout and room_metrics, look at it with floor_plan_png, "
-            "then list the problems in order of importance (safety first). Propose concrete fixes, apply them "
+            "then list the problems in order of importance (safety first). For each problem, call find_design_patterns "
+            "for proven moves and cite their sources. Propose concrete fixes, apply them "
             "with edit_layout until validate_layout has no errors, and show the before and after metrics.\n\n"
             f"```json\n{layout}\n```")}}]}
     raise RpcError(-32602, f"Unknown prompt: {name}")

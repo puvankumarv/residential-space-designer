@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Architectural plans draw walking routes** (`route` elements): a faint band with a dotted centre line and an arrow from the end nearest a wall.
+- **Studio example:** a "Door to living" route from the front door to the living area; it passes every check and shows on the website's hero plan.
+- **`review_layout` prompt:** asks Claude to call `find_design_patterns` for each problem and cite the sources.
 - **Checker:** warns when a `route` crosses the sink–hob–fridge triangle `[YT-K1]`, or runs between the sofa and the coffee table `[YT-L2]`.
 - **`find_design_patterns`:** new `kind` filter (`pattern`, `fix`, `archetype`), also `--kind` on the command line.
 - **Checker:** warns about a kitchen island in a room under about 3.6 m across it `[YT-K1]`.

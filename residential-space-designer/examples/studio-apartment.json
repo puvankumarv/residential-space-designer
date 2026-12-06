@@ -83,6 +83,18 @@
       "label": "Shoe cabinet + bench"
     },
     {
+      "id": "entry_path",
+      "type": "route",
+      "label": "Door to living",
+      "x": 0.45,
+      "y": 0,
+      "z": 0,
+      "w": 0.75,
+      "d": 1.9,
+      "h": 0.01,
+      "zone": "entry"
+    },
+    {
       "id": "counter",
       "type": "counter",
       "x": 1.3,

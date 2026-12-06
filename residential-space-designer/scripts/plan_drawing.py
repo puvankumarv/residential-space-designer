@@ -64,6 +64,8 @@ DEFAULT_STYLE = """
 .d-fill-bath{fill:#22b3c9;fill-opacity:.13}.d-fill-store{fill:#8492a6;fill-opacity:.14}
 .d-fill-other{fill:#8492a6;fill-opacity:.08}
 .d-el:hover .d-line{stroke:#1f6feb}
+.d-route{fill:none;stroke:#1f6feb;stroke-width:1.6;stroke-dasharray:2 5;stroke-linecap:round}
+.d-route-head{fill:#1f6feb}.d-route-zone{fill:#1f6feb;fill-opacity:.05}
 """
 
 
@@ -425,6 +427,32 @@ def _furniture(dr, view):
     return out
 
 
+def _routes(dr, view):
+    """Walking routes: a faint band and a dotted centre line with an arrow, starting at the end nearest a wall."""
+    out = []
+    for r in (e for e in view.get("elements", []) if e.get("type") == "route"):
+        x0, x1, y0, y1 = cl.rect(r)
+        along_y = r["d"] >= r["w"]
+        if along_y:
+            cx = (x0 + x1) / 2
+            start, end = ((cx, y0), (cx, y1)) if y0 <= dr.D - y1 else ((cx, y1), (cx, y0))
+        else:
+            cy = (y0 + y1) / 2
+            start, end = ((x0, cy), (x1, cy)) if x0 <= dr.W - x1 else ((x1, cy), (x0, cy))
+        (sx, sy), (ex, ey) = dr.P(*start), dr.P(*end)
+        (bx0, by0), (bx1, by1) = dr.P(x0, y1), dr.P(x1, y0)
+        length = ((ex - sx) ** 2 + (ey - sy) ** 2) ** 0.5 or 1
+        ux, uy = (ex - sx) / length, (ey - sy) / length
+        hx, hy = ex - ux * 4, ey - uy * 4                      # arrow tip sits just inside the end
+        a, b = (hx - ux * 10 - uy * 6, hy - uy * 10 + ux * 6), (hx - ux * 10 + uy * 6, hy - uy * 10 - ux * 6)
+        title = escape(f"{_name(r)} · walking route, {min(r['w'], r['d']):.2f} m wide")
+        out.append(f'<g class="d-el d-route-g" data-id="{escape(r["id"])}"><title>{title}</title>'
+                   f'<rect class="d-route-zone" x="{bx0:.1f}" y="{by0:.1f}" width="{bx1 - bx0:.1f}" height="{by1 - by0:.1f}" rx="4"/>'
+                   f'<line class="d-route" x1="{sx:.1f}" y1="{sy:.1f}" x2="{hx - ux * 8:.1f}" y2="{hy - uy * 8:.1f}"/>'
+                   f'<polygon class="d-route-head" points="{hx:.1f},{hy:.1f} {a[0]:.1f},{a[1]:.1f} {b[0]:.1f},{b[1]:.1f}"/></g>')
+    return out
+
+
 def render(layout, state=None, style=True):
     if state is None and layout.get("states"):
         state = layout["states"][0]
@@ -442,6 +470,7 @@ def render(layout, state=None, style=True):
     (fx0, fy0), (fx1, fy1) = dr.P(0, D), dr.P(W, 0)
     s.append(f'<rect class="d-floor" x="{fx0:.1f}" y="{fy0:.1f}" width="{fx1 - fx0:.1f}" height="{fy1 - fy0:.1f}"/>')
     s += _furniture(dr, view)
+    s += _routes(dr, view)
     s += _walls(dr)
     for o in room.get("openings", []):
         s += _opening(dr, o)
