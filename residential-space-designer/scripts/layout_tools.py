@@ -73,6 +73,8 @@ def metrics(layout, state=None):
     for e in els:
         if e.get("zone"):
             zones[e["zone"]] = zones.get(e["zone"], 0) + 1
+    routes = [e for e in view.get("elements", []) if e.get("type") == "route"]
+    route_info = {"count": len(routes), "narrowest_m": _r(min(min(r["w"], r["d"]) for r in routes)) if routes else None}
     tv = None
     screens = [e for e in els if e.get("screen_in")]
     sofas = [e for e in els if e["type"] in ("sofa", "seat")]
@@ -103,6 +105,7 @@ def metrics(layout, state=None):
         "meets_irc_glazing_8pct": glazing / floor_area >= IRC_GLAZING,
         "elements_per_zone": zones,
         "tv": tv,
+        "routes": route_info,
         "check": {"errors": len(rep.errors), "warnings": len(rep.warns), "ok": not rep.errors},
     }
 

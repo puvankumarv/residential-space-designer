@@ -251,6 +251,29 @@ class TestNewTools(unittest.TestCase):
         self.assertEqual(tv["max_distance_m"], 2.27)
         self.assertFalse(tv["ok"])                                       # the sofa is about 3.3 m away
 
+    def test_metrics_routes(self):
+        m = call("room_metrics", {"layout": example("twins-offset-loft.json")})["structuredContent"]
+        self.assertEqual(m["routes"], {"count": 1, "narrowest_m": 0.75})
+        m = call("room_metrics", {"layout": example("galley-kitchen.json")})["structuredContent"]
+        self.assertEqual(m["routes"], {"count": 0, "narrowest_m": None})
+
+    def test_png_draws_routes(self):
+        """The route's blue appears in the PNG; without the route, it doesn't."""
+        def blue_pixels(layout):
+            png = mcp_server.plan_png.render(layout)
+            raw, pos = b"", 8
+            while pos < len(png):
+                n, kind = struct.unpack(">I4s", png[pos:pos + 8])
+                if kind == b"IDAT":
+                    raw += png[pos + 8:pos + 8 + n]
+                pos += 12 + n
+            return zlib.decompress(raw).count(bytes(mcp_server.plan_png.ROUTE))
+        L = example("twins-offset-loft.json")
+        with_route = blue_pixels(L)
+        L["elements"] = [e for e in L["elements"] if e["type"] != "route"]
+        self.assertGreater(with_route, 20)
+        self.assertEqual(blue_pixels(L), 0)
+
     def test_metrics_follow_the_state(self):
         L = example("studio-apartment.json")
         day = call("room_metrics", {"layout": L, "state": "day"})["structuredContent"]

@@ -49,6 +49,7 @@
       "front": "+y", "clearance": 0.6, "doors": "sliding", "material": "wood_veneer" },
     { "id": "desk_b", "type": "desk", "label": "Window desk", "zone": "study_b", "owner": "kid_b",
       "x": 2.85, "y": 1.0, "z": 0.0, "w": 0.55, "d": 1.1, "h": 0.75, "front": "-x", "clearance": 0.6 },
+    { "id": "door_path", "type": "route", "label": "Door to play area", "x": 2.05, "y": 0.0, "z": 0.0, "w": 0.75, "d": 2.3, "h": 0.01 },
     { "id": "board_a", "type": "board", "zone": "study_a", "x": 1.4, "y": 3.38, "z": 0.9, "w": 1.1, "d": 0.02, "h": 0.6 },
     { "id": "hooks_b", "type": "hooks", "label": "Worn-once hooks", "zone": "dress_b", "x": 1.25, "y": 0.0, "z": 1.2, "w": 0.4, "d": 0.05, "h": 0.2 },
     { "id": "curtain_a", "type": "curtain", "zone": "sleep_a", "x": 1.4, "y": 2.43, "z": 1.8, "w": 2.0, "d": 0.02, "h": 0.8 }

@@ -27,6 +27,7 @@ SKIP = {"route"}
 INK = (43, 43, 43)
 WALL = (70, 66, 60)
 WINDOW = (74, 144, 194)
+ROUTE = (31, 111, 235)
 FLOOR = (250, 248, 243)
 BG = (255, 255, 255)
 MAX_PX = 1600   # keep images a sensible size for a model's context
@@ -152,6 +153,20 @@ def render(layout, state=None, scale=60):
         col = tuple(max(0, v - 90) for v in _rgb(FILL.get(e["type"], DEFAULT_FILL)))
         cv.hatch(a, b, c, d, col)
         cv.outline(a, b, c, d, col, 2)
+
+    # walking routes: a dotted centre line from the end nearest a wall, with a small head
+    for r in (e for e in view.get("elements", []) if e.get("type") == "route"):
+        rx0, rx1, ry0, ry1 = cl.rect(r)
+        if r["d"] >= r["w"]:
+            cx = (rx0 + rx1) / 2
+            start, end = ((cx, ry0), (cx, ry1)) if ry0 <= D - ry1 else ((cx, ry1), (cx, ry0))
+        else:
+            cy = (ry0 + ry1) / 2
+            start, end = ((rx0, cy), (rx1, cy)) if rx0 <= W - rx1 else ((rx1, cy), (rx0, cy))
+        (sx, sy), (ex, ey) = P(*start), P(*end)
+        for off in (0, 1):  # two pixels wide so it reads at small scales
+            cv.line(sx + off, sy + off * 0, ex + off, ey, ROUTE, dash=3)
+        cv.rect(ex - 3, ey - 3, ex + 4, ey + 4, ROUTE)
 
     for o in room.get("openings", []):
         a, b = o["offset"], o["offset"] + o["width"]

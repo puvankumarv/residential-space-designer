@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **`floor_plan_png`** draws walking routes as a dotted blue line, so the picture Claude sees matches the architectural plan.
+- **`room_metrics`** reports routes: how many, and the narrowest width.
+- **Twins' room example:** a "Door to play area" route from the door into the open centre; still 0 errors and 0 warnings. Website plans and README images refreshed.
 - **Architectural plans draw walking routes** (`route` elements): a faint band with a dotted centre line and an arrow from the end nearest a wall.
 - **Studio example:** a "Door to living" route from the front door to the living area; it passes every check and shows on the website's hero plan.
 - **`review_layout` prompt:** asks Claude to call `find_design_patterns` for each problem and cite the sources.

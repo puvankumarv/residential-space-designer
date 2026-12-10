@@ -102,6 +102,7 @@ METRICS_SCHEMA = {
         "glazing_m2": {"type": "number"}, "glazing_ratio": {"type": "number"},
         "meets_irc_glazing_8pct": {"type": "boolean", "description": "IRC R303.1: glazing at least 8% of floor area."},
         "elements_per_zone": {"type": "object"},
+        "routes": {"type": "object", "description": "Walking routes in the layout: count, and the narrowest width (m)."},
         "tv": {"type": ["object", "null"], "description": "With a TV unit's screen_in: sofa distance, the farthest seat for a 30° view [SMPTE], and ok."},
         "check": {"type": "object"},
     },
