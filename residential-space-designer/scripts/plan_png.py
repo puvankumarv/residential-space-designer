@@ -6,7 +6,9 @@ Usage: python3 plan_png.py layout.json plan.png [--state night] [--scale 60]
 Same conventions as floor_plan_svg.py: north up, walls dark, doors with their
 swing, windows blue. Floor items are filled in their type colour; raised items
 (loft beds, wall cabinets, z >= 1 m) are drawn as a hatched outline on top.
-Each element carries a number; legend() returns the matching names.
+Walking routes are a dotted blue line from the end nearest a wall, ending in
+a small square; they get no number. Each other element carries a number;
+legend() returns the matching names.
 Pure standard library (zlib), so the MCP server can return it as an image.
 """
 import json
